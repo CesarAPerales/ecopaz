@@ -47,7 +47,7 @@ jobs:
 
       - name: Compilar APK
         working-directory: mobile
-        run: flutter build apk --release --dart-define=API_BASE_URL=https://PEGA-AQUI-TU-DIRECCION.onrender.com
+        run: flutter build apk --release --dart-define=API_BASE_URL=https://ecopaz-api.onrender.com
 
       - name: Publicar APK con link de descarga
         uses: softprops/action-gh-release@v2
