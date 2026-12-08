@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../core/constants/app_assets.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/app_action_card.dart';
 import '../../core/widgets/app_inputs.dart';
-import '../../core/widgets/outlined_pill.dart';
 import '../../core/widgets/screen_header.dart';
 import '../../data/services/ecopaz_api.dart';
 import '../pickup/my_pickups_screen.dart';
@@ -14,7 +13,7 @@ import '../report/report_screen.dart';
 import '../reports/my_reports_screen.dart';
 import 'nearest_point_screen.dart';
 
-/// Inicio del vecino (mockup 2): cuatro accesos en zigzag + sus reportes.
+/// Inicio del vecino: saludo + accesos principales en tarjetas modernas.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, this.active = true});
 
@@ -62,131 +61,90 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         const ScreenHeader(),
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final cardWidth = constraints.maxWidth * 0.66;
-              return SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
-                child: Column(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, bottom: 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Mantén tu ciudad limpia',
+                        style: AppText.arvo(size: 23, weight: FontWeight.w800),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '¿Qué quieres hacer hoy?',
+                        style: AppText.arvo(size: 14, color: AppColors.navInactive),
+                      ),
+                    ],
+                  ),
+                ),
+                AppActionCard(
+                  icon: Icons.near_me_rounded,
+                  title: 'Punto de reciclaje más cercano',
+                  subtitle: 'Encuentra el contenedor más cercano a ti',
+                  onTap: () => _push(const NearestPointScreen()),
+                ),
+                AppActionCard(
+                  icon: Icons.add_a_photo_rounded,
+                  title: 'Reporta basura',
+                  subtitle: 'Toma una foto y marca el lugar en el mapa',
+                  onTap: () => _push(const ReportScreen()),
+                ),
+                AppActionCard(
+                  icon: Icons.local_shipping_rounded,
+                  title: 'Solicita recolección',
+                  subtitle: 'Pide que recojan tus residuos',
+                  onTap: () => _push(const PickupScreen()),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
                   children: [
-                    _MenuCard(
-                      width: cardWidth,
-                      alignment: Alignment.centerLeft,
-                      asset: AppAssets.iconSearch,
-                      label: 'Punto de reciclaje más cercano',
-                      onTap: () => _push(const NearestPointScreen()),
+                    SecondaryButton(
+                      label: _toConfirm > 0 ? 'Mis reportes ($_toConfirm por confirmar)' : 'Mis reportes',
+                      icon: Icons.fact_check_outlined,
+                      onPressed: () => _push(const MyReportsScreen()),
                     ),
-                    _MenuCard(
-                      width: cardWidth,
-                      alignment: Alignment.centerRight,
-                      asset: AppAssets.iconCamera,
-                      label: 'Reporta basura',
-                      onTap: () => _push(const ReportScreen()),
+                    SecondaryButton(
+                      label: 'Mis solicitudes',
+                      icon: Icons.local_shipping_outlined,
+                      onPressed: () => _push(const MyPickupsScreen()),
                     ),
-                    _MenuCard(
-                      width: cardWidth,
-                      alignment: Alignment.centerLeft,
-                      asset: AppAssets.iconTruck,
-                      label: 'Solicita recolección',
-                      onTap: () => _push(const PickupScreen()),
+                    SecondaryButton(
+                      label: 'Recicladores',
+                      icon: Icons.recycling_outlined,
+                      onPressed: () => _push(const RecyclerDirectoryScreen()),
                     ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      alignment: WrapAlignment.center,
+                  ],
+                ),
+                if (_toConfirm > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: Row(
                       children: [
-                        SecondaryButton(
-                          label: _toConfirm > 0 ? 'Mis reportes ($_toConfirm por confirmar)' : 'Mis reportes',
-                          icon: Icons.fact_check_outlined,
-                          onPressed: () => _push(const MyReportsScreen()),
-                        ),
-                        SecondaryButton(
-                          label: 'Mis solicitudes',
-                          icon: Icons.local_shipping_outlined,
-                          onPressed: () => _push(const MyPickupsScreen()),
-                        ),
-                        SecondaryButton(
-                          label: 'Recicladores',
-                          icon: Icons.recycling_outlined,
-                          onPressed: () => _push(const RecyclerDirectoryScreen()),
+                        const Icon(Icons.info_outline_rounded, size: 18, color: AppColors.accent),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'Un operador atendió tu reporte: confírmalo y califica el servicio.',
+                            style: AppText.arvo(size: 12.5, color: AppColors.accent),
+                          ),
                         ),
                       ],
                     ),
-                    if (_toConfirm > 0)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: Text(
-                          'Un operador atendió tu reporte: confírmalo y califica el servicio.',
-                          textAlign: TextAlign.center,
-                          style: AppText.arvo(size: 12, color: AppColors.accent),
-                        ),
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _MenuCard extends StatelessWidget {
-  const _MenuCard({
-    required this.width,
-    required this.alignment,
-    required this.asset,
-    required this.label,
-    required this.onTap,
-  });
-
-  final double width;
-  final Alignment alignment;
-  final String asset;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Align(
-        alignment: alignment,
-        child: SizedBox(
-          width: width,
-          height: 108,
-          child: OutlinedPill(
-            onTap: onTap,
-            radius: 38,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 62,
-                  child: Image.asset(
-                    asset,
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.high,
-                    excludeFromSemantics: true,
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.arvo(size: 18, height: 1.25),
-                  ),
-                ),
               ],
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

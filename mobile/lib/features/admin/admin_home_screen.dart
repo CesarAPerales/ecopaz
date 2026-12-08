@@ -96,13 +96,13 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
-          Text('Panel de administración', style: AppText.arvo(size: 21, weight: FontWeight.w700)),
-          const SizedBox(height: 2),
+          Text('Panel de administración', style: AppText.arvo(size: 23, weight: FontWeight.w800)),
+          const SizedBox(height: 4),
           Text(
             'Control general del servicio',
-            style: AppText.arvo(size: 12.5, color: AppColors.navInactive),
+            style: AppText.arvo(size: 13, color: AppColors.navInactive),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
           Row(
             children: [
               Expanded(

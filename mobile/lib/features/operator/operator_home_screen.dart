@@ -93,22 +93,24 @@ class _OperatorHomeScreenState extends State<OperatorHomeScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 0, 22, 8),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Hola, $name', style: AppText.arvo(size: 18, weight: FontWeight.w700)),
-                if (_tasks != null)
-                  Text(
-                    _tasks!.zones.isEmpty
-                        ? 'No tienes zonas asignadas. Pide al administrador que te asigne.'
-                        : 'Tus zonas: ${_tasks!.zones.join(', ')}',
-                    style: AppText.arvo(size: 12, color: AppColors.navInactive),
-                  ),
-              ],
-            ),
+          padding: const EdgeInsets.fromLTRB(22, 2, 22, 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name.isEmpty ? 'Hola' : 'Hola, $name',
+                style: AppText.arvo(size: 23, weight: FontWeight.w800),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _tasks == null
+                    ? 'Tus tareas de recolección'
+                    : (_tasks!.zones.isEmpty
+                        ? 'Aún no tienes zonas asignadas'
+                        : 'Tus zonas: ${_tasks!.zones.join(', ')}'),
+                style: AppText.arvo(size: 13, color: AppColors.navInactive),
+              ),
+            ],
           ),
         ),
         Expanded(child: _content()),
@@ -214,19 +216,25 @@ class _TabButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(24),
       onTap: onTap,
       child: Container(
-        height: 44,
+        height: 46,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.progressGreen : Colors.black.withAlpha(30),
+          color: selected ? AppColors.accent : Colors.white.withAlpha(16),
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: selected ? AppColors.outline : Colors.white54, width: 2),
+          border: Border.all(
+            color: selected ? Colors.transparent : Colors.white.withAlpha(46),
+            width: 1.3,
+          ),
+          boxShadow: selected
+              ? [BoxShadow(color: AppColors.accent.withAlpha(70), blurRadius: 16, offset: const Offset(0, 6))]
+              : null,
         ),
         child: Text(
           label,
           style: AppText.arvo(
             size: 13,
             weight: FontWeight.w700,
-            color: selected ? AppColors.outline : Colors.white,
+            color: selected ? AppColors.inkOnAccent : Colors.white,
           ),
         ),
       ),

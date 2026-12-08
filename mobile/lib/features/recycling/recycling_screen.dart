@@ -85,39 +85,39 @@ class _RecyclingScreenState extends State<RecyclingScreen>
                         ),
                       ),
                       Positioned(
-                        left: 0,
-                        top: 4,
+                        left: 4,
+                        top: 10,
                         child: _Floating(
                           animation: _float,
                           phase: 0,
-                          child: Image.asset(AppAssets.wasteBottle, width: 100),
+                          child: const _MaterialBubble(icon: Icons.local_drink_rounded, size: 78, label: 'Plástico'),
                         ),
                       ),
                       Positioned(
-                        right: 4,
+                        right: 6,
                         top: 0,
                         child: _Floating(
                           animation: _float,
                           phase: 0.25,
-                          child: Image.asset(AppAssets.wastePaper, width: 62),
+                          child: const _MaterialBubble(icon: Icons.description_rounded, size: 64, label: 'Papel'),
                         ),
                       ),
                       Positioned(
-                        left: 6,
-                        bottom: 0,
+                        left: 10,
+                        bottom: 4,
                         child: _Floating(
                           animation: _float,
                           phase: 0.5,
-                          child: Image.asset(AppAssets.wasteGlass, width: 56),
+                          child: const _MaterialBubble(icon: Icons.wine_bar_rounded, size: 60, label: 'Vidrio'),
                         ),
                       ),
                       Positioned(
-                        right: 0,
-                        bottom: 12,
+                        right: 2,
+                        bottom: 14,
                         child: _Floating(
                           animation: _float,
                           phase: 0.75,
-                          child: Image.asset(AppAssets.wasteCan, width: 66),
+                          child: const _MaterialBubble(icon: Icons.sports_bar_rounded, size: 70, label: 'Lata'),
                         ),
                       ),
                     ],
@@ -197,6 +197,36 @@ class _RecyclingScreenState extends State<RecyclingScreen>
           style: AppText.arvo(size: 12, color: AppColors.navInactive),
         ),
       ],
+    );
+  }
+}
+
+/// Chip circular con un ícono de línea que representa un material reciclable.
+class _MaterialBubble extends StatelessWidget {
+  const _MaterialBubble({required this.icon, required this.size, required this.label});
+
+  final IconData icon;
+  final double size;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.accent.withAlpha(26),
+        border: Border.all(color: Colors.white.withAlpha(36), width: 1.3),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.accent.withAlpha(40),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Icon(icon, color: AppColors.accent, size: size * 0.46, semanticLabel: label),
     );
   }
 }
