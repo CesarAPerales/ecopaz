@@ -20,10 +20,23 @@ function loadDotEnv() {
 
 loadDotEnv();
 
+// Driver de almacenamiento: 'json' (archivo, por defecto) o 'postgres' (PostgreSQL).
+const DB_DRIVER = (process.env.DB_DRIVER || 'json').toLowerCase();
+
 module.exports = Object.freeze({
   PORT: Number(process.env.PORT) || 3000,
   HOST: process.env.HOST || '0.0.0.0',
   DB_FILE: process.env.DB_FILE || path.join(__dirname, '..', 'data', 'db.json'),
   UPLOADS_DIR: process.env.UPLOADS_DIR || path.join(__dirname, '..', '..', 'uploads'),
   MAX_BODY_BYTES: 8 * 1024 * 1024,
+  DB_DRIVER,
+  // Conexión a PostgreSQL (se usa solo si DB_DRIVER=postgres).
+  PG: {
+    connectionString: process.env.DATABASE_URL || undefined,
+    host: process.env.PGHOST || 'localhost',
+    port: Number(process.env.PGPORT) || 5432,
+    user: process.env.PGUSER || 'postgres',
+    password: process.env.PGPASSWORD || '',
+    database: process.env.PGDATABASE || 'ecopaz',
+  },
 });
